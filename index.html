@@ -16,7 +16,7 @@
   --fg:#0B1C33; --muted:#52668A; --faint:#8191AD;
   --accent:#0A8499; --accent-ink:#FFFFFF; --warn:#B26200; --good:#16794D; --bad:#C22F4B; --blue:#2C5BD0;
   --shadow:0 1px 2px rgba(15,40,80,.06),0 14px 32px -22px rgba(15,40,80,.35); color-scheme:light }
-@media print{ :root[data-theme]{--bg:#fff;--bg2:#fff;--panel:#fff;--panel-hi:#fff;--field:#fff;--line:#9aa5b4;--hair:#c9d0da;--fg:#000;--muted:#3c4656;--faint:#666;--accent:#0A8499;--accent-ink:#fff;--warn:#9a5a00;--shadow:none;color-scheme:light}
+@media print{ .ih,#helpPop{display:none!important} :root[data-theme]{--bg:#fff;--bg2:#fff;--panel:#fff;--panel-hi:#fff;--field:#fff;--line:#9aa5b4;--hair:#c9d0da;--fg:#000;--muted:#3c4656;--faint:#666;--accent:#0A8499;--accent-ink:#fff;--warn:#9a5a00;--shadow:none;color-scheme:light}
   .side,.noprint,#toast{display:none!important} .app{display:block} .main{padding:0!important} body{background:#fff!important} .sheet{border:0!important;padding:0!important;box-shadow:none!important;background:#fff!important} .sheet table{break-inside:avoid} }
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
@@ -160,6 +160,11 @@ svg text{font-family:var(--font);fill:var(--muted);font-size:13.5px} svg .ax{str
 /* Athleten-Datei */
 body.athlet .app{display:block} body.athlet #tabs,body.athlet .sb-foot{display:none} body.athlet .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--hair);padding:14px 0 4px;background:none}
 body.athlet .sb-brand{max-width:480px;margin:0 auto;padding:0 16px 10px}
+.ih{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:transparent;color:var(--accent);font:italic 700 10.5px/1 Georgia,"Times New Roman",serif;letter-spacing:0;text-transform:none;vertical-align:middle;cursor:pointer;flex:none;position:relative;top:-1px;opacity:.8}
+.ih:hover,.ih:focus-visible{opacity:1;background:color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
+.ih::after{content:"";position:absolute;inset:-8px}
+h1 .ih{width:20px;height:20px;font-size:13px;top:-4px}
+#helpPop{position:fixed;z-index:60;max-width:calc(100vw - 24px);background:var(--panel-hi);color:var(--fg);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;padding:11px 14px;font:400 13.5px/1.5 var(--font);letter-spacing:0;text-transform:none;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 </style>
 
 <div class="app">
@@ -680,7 +685,7 @@ V.einst = () => {
   return `<h1>Einstellungen</h1><p class="sub">Alle Daten liegen nur in diesem Browser auf diesem Gerät. Lege regelmäßig eine Sicherungsdatei an – sie ist auch der Weg, die Daten auf ein anderes Gerät zu bringen.</p>
   <div class="grid g2">
    <div class="card"><h2>Athleten-App</h2><div class="row"><label class="f w2"><span>Adresse der Athleten-App</span><input id="c_athurl" value="${h(S.club.athUrl || "")}" placeholder="https://name.github.io/steuermann/" onchange="A.club('athUrl',this.value.trim())" inputmode="url" autocapitalize="off" spellcheck="false"></label></div><p class="note">${athUrl() ? `Pläne werden als Link verschickt. Test: <a href="${h(athUrl())}" target="_blank" rel="noopener" style="color:var(--accent)">Athleten-App öffnen</a>` : "Solange hier keine Adresse steht, enthält der Plan statt eines Links einen Code zum Einfügen."}</p></div>
-   <div class="card"><h2>Verein</h2><div class="row"><label class="f w2"><span>Vereinsname</span><input id="c_name" value="${h(S.club.name)}" onchange="A.club('name',this.value)"></label><label class="f s"><span>Vereinsfarbe</span><input type="color" id="c_color" value="${S.club.color || "#2EC4D6"}" onchange="A.club('color',this.value)"></label><label class="f"><span>Erscheinungsbild</span><select id="c_theme" onchange="A.club('theme',this.value)"><option value="dark" ${S.club.theme !== "light" ? "selected" : ""}>Dunkel</option><option value="light" ${S.club.theme === "light" ? "selected" : ""}>Hell</option></select></label></div>
+   <div class="card"><h2>Verein</h2><div class="row"><label class="f w2"><span>Vereinsname</span><input id="c_name" value="${h(S.club.name)}" onchange="A.club('name',this.value)"></label><label class="f s"><span>Vereinsfarbe</span><input type="color" id="c_color" value="${S.club.color || "#2EC4D6"}" onchange="A.club('color',this.value)"></label><label class="f"><span>Erscheinungsbild</span><select id="c_theme" onchange="A.club('theme',this.value)"><option value="dark" ${S.club.theme !== "light" ? "selected" : ""}>Dunkel</option><option value="light" ${S.club.theme === "light" ? "selected" : ""}>Hell</option></select></label><label class="f"><span>Erklär-Symbole</span><select id="c_help" onchange="A.club('help',this.value)"><option value="on" ${S.club.help !== "off" ? "selected" : ""}>anzeigen</option><option value="off" ${S.club.help === "off" ? "selected" : ""}>ausblenden</option></select></label></div>
      <div class="row" style="margin-top:10px"><label class="f w2"><span>Logo (PNG, JPG oder SVG)</span><input type="file" id="c_logo" accept="image/*" onchange="A.logo(this)"></label><button class="btn" onclick="A.club('logo','');A.club('color','')">Logo und Farbe zurücksetzen</button></div></div>
    <div class="card"><h2>Daten</h2><div class="row"><button class="btn p" onclick="A.backup()">Sicherung speichern</button><label class="btn" style="cursor:pointer">Sicherung laden<input type="file" accept=".json,application/json" onchange="A.restore(this)" hidden></label><button class="btn" onclick="A.excel()">Excel-Export</button></div>
      <div class="row" style="margin-top:12px">${confirmBtn("demo", "Beispieldaten laden")}${confirmBtn("wipe", "Alle Daten löschen")}</div><p class="note">${S.athletes.length} Athleten · ${S.tests.length} Testtage · ${S.weeks.length} Wochenchecks · ${S.plans.length} Zyklen · ${S.lactate.length} Stufentests · Steuermann ${VERSION}</p></div>
@@ -791,14 +796,203 @@ function head() {
   const st = stand(); $("stand").innerHTML = st ? `Datenstand<br><b>KW ${kw(st)}</b><br>${fmt(st)} – ${fmt(addDays(st, 6))}` : "Noch keine Woche eingetragen";
   $("themeBtn").innerHTML = (light ? `<svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>Dunkel` : `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/></svg>Hell`).replace(/\.500/g, ".5");
 }
+// ---------- Erklärfunktion: i-Symbol an Überschriften, Spalten und Feldern ----------
+const STUFEN_T = "Stufe IV = Grundlage (bis ca. 2 mmol Laktat), III = bis 3 mmol, II = bis 8 mmol, I = über 8 mmol. Die Grenzen stehen in den Einstellungen.";
+const HELP = {
+  // Übersicht
+  "Athleten": "Anzahl der angelegten Athleten, aufgeteilt nach Gruppen.",
+  "Mit Hinweis": "Athleten mit mindestens einem aktiven Hinweis, z. B. Belastungssprung oder niedriges Befinden. Ein Hinweis ist ein Gesprächsanlass vor dem Training, keine Diagnose.",
+  "Plan erfüllt": "Gemeldete Ausdauerminuten der letzten Woche im Verhältnis zum Soll aus dem Tagesplan. 100 % = genau nach Plan. Ab der eingestellten Abweichung (Standard ± 15 %) wird der Wert gelb.",
+  "Tests fällig": "Athleten, deren letzter Testtag älter ist als die Frist in den Einstellungen (Standard 60 Tage) oder die noch keinen Testtag haben.",
+  "Trainingsgruppe": "Alle Athleten auf einen Blick. Jeder wird mit seinem eigenen ersten Test verglichen, nicht mit den anderen. Ein Klick auf eine Zeile öffnet sein Dashboard.",
+  "Athlet": "Name, Gruppe und Alter. Aktive Hinweise stehen als gelbe Marken unter dem Namen.",
+  "Reife": "Reifestand nach Mirwald: geschätzter Abstand in Jahren zum Wachstumsschub (Zeitpunkt des größten Längenwachstums). Negativ = Schub kommt noch, zwischen −1 und +1 = mitten im Schub (gelb), positiv = Schub vorbei. Die Schätzung ist auf etwa ± 1 Jahr genau.",
+  "Kerntest": "Leistung im Kerntest (1000, 1500 oder 2000 m am Ergometer) in Watt pro kg Körpergewicht, dazu die Veränderung seit dem ersten Test. Die Watt rechnet Steuermann aus der Zeit (Concept2-Formel).",
+  "10 Schläge": "Maximalleistung im 10-Schläge-Test in Watt pro kg Körpergewicht, dazu die Veränderung seit dem ersten Test. Zeigt die Schnellkraft am Ergometer.",
+  "Technik": "Durchschnitt der fünf Technikmerkmale aus dem letzten Testtag, Skala 1 bis 5.",
+  "Belastung · Verh.": "Kurve = Wochenbelastung (Minuten × Anstrengung) der letzten 8 Wochen. Zahl = Verhältnis der letzten Woche zum Schnitt der letzten 4 Wochen. Über der Schwelle (Standard 1,3) wird es gelb: Die Belastung ist zu schnell gestiegen.",
+  "Plan": "Ausdauerminuten der letzten gemeldeten Woche im Verhältnis zum Soll aus dem Tagesplan.",
+  "Befinden": "Wie frisch sich der Athlet fühlt, Selbsteinschätzung von 1 (platt) bis 5 (top) aus der Wochenmeldung. Unter der Schwelle (Standard 3) gibt es einen Hinweis.",
+  "Test vor": "Tage seit dem letzten Testtag.",
+  "Entwicklung seit dem ersten Test": "Veränderung in Prozent gegenüber dem ersten Test für Kerntest und 10 Schläge, jeweils in W/kg. Damit ist die Gewichtszunahme im Wachstum herausgerechnet.",
+  // Athlet
+  "Technik Ø": "Durchschnitt der fünf Technikmerkmale (1 bis 5) und die Veränderung in Punkten seit dem ersten Testtag.",
+  "Belastung": "Wochenbelastung = Trainingsminuten × durchschnittliche Anstrengung (RPE 1–10), Einheit AU. Das Verhältnis vergleicht die letzte Woche mit dem Schnitt der letzten 4 Wochen. Über 1,3 ist die Belastung sprunghaft gestiegen (Verletzungs- und Überlastungsrisiko).",
+  "Reifestand": "Geschätzter Abstand zum Wachstumsschub in Jahren (Formel nach Mirwald aus Alter, Größe, Sitzhöhe und Gewicht). Im Schub (−1 bis +1) Technik und Belastung besonders beobachten, Leistungen schwanken dann oft.",
+  "Wachstum": "Längenwachstum in cm pro Jahr, berechnet aus den Messungen der letzten 12 Monate (mindestens 5 Monate Abstand). Ein deutlicher Anstieg zeigt den Wachstumsschub an.",
+  "Entwicklung · Start = 100": "Kerntest, 10 Schläge und Technik als Index: Der erste Test ist 100. 110 heißt 10 % besser als am Start. So lassen sich unterschiedliche Größen in einem Diagramm vergleichen.",
+  "Wochenbelastung und Befinden": "Balken = Wochenbelastung (Minuten × Anstrengung), Linie = Befinden. Steigt die Belastung und fällt das Befinden, ist das ein Gesprächsanlass.",
+  "Plan und Ist im aktuellen Zyklus": "Soll-Minuten aus dem Tagesplan gegen die gemeldeten Ist-Minuten, Woche für Woche im laufenden 4-Wochen-Zyklus.",
+  "Hinweise": "Automatische Prüfungen. Ein Punkt leuchtet, wenn eine Schwelle aus den Einstellungen überschritten ist. Die Hinweise sind Anlass für ein Gespräch, keine Bewertung.",
+  "Technikprofil": "Netzdiagramm der fünf Technikmerkmale: erster Testtag gegen den letzten. Je weiter außen, desto besser.",
+  "Körpergröße": "Verlauf der gemessenen Körpergröße. Ein steiler Anstieg zeigt den Wachstumsschub.",
+  "Soll min": "Ausdauerminuten laut Tagesplan.",
+  "Ist min": "Ausdauerminuten laut Wochenmeldung des Athleten.",
+  "Δ": "Abweichung Ist gegen Soll.",
+  "Einheiten": "Anzahl der Trainingseinheiten in der Woche.",
+  // Hinweis-Namen
+  "Belastungssprung": "Die Belastung der letzten Woche liegt um mehr als den eingestellten Faktor (Standard 1,3) über dem Schnitt der letzten 4 Wochen.",
+  "Befinden niedrig": "Der Athlet hat sein Befinden in der letzten Woche unter der Schwelle (Standard 3 von 5) eingeschätzt.",
+  "Krank / verletzt": "In den letzten 14 Tagen wurde krank oder verletzt gemeldet.",
+  "Im Wachstumsschub": "Reifestand zwischen −1 und +1 Jahr. Koordination und Technik können vorübergehend leiden, Belastung behutsam steigern.",
+  "Kerntest unter Start": "Die Kerntestleistung in W/kg liegt unter dem ersten Test.",
+  "Test fällig": "Der letzte Testtag ist älter als die Frist in den Einstellungen (Standard 60 Tage).",
+  "Planabweichung": "Die gemeldeten Ausdauerminuten weichen um mehr als den eingestellten Wert (Standard ± 15 %) vom Soll ab.",
+  // Wochencheck
+  "Wochencheck": "Eine Zeile je Athlet und Woche: Minuten je Stufe, Anstrengung und Befinden. Am einfachsten füllst du sie über die Meldungen der Athleten-App (Feld unten).",
+  "Min. I": "Minuten in Stufe I: höchste Intensität, Laktat über 8 mmol. " + STUFEN_T,
+  "Min. II": "Minuten in Stufe II: Laktat 3 bis 8 mmol. " + STUFEN_T,
+  "Min. III": "Minuten in Stufe III: Laktat 2 bis 3 mmol. " + STUFEN_T,
+  "Min. IV": "Minuten in Stufe IV: Grundlagenausdauer, Laktat bis ca. 2 mmol. " + STUFEN_T,
+  "Min. Kraft": "Minuten Krafttraining. Sie zählen zur Belastung, aber nicht zu den Ausdauerminuten.",
+  "Min. gesamt": "Alle Trainingsminuten der Woche, Ausdauer und Kraft.",
+  "Ø RPE 1–10": "Durchschnittliche Anstrengung der Woche, eingeschätzt vom Athleten: 1 = sehr leicht, 10 = maximal.",
+  "Befinden 1–5": "Wie frisch sich der Athlet fühlt: 1 = platt, 5 = top.",
+  "krank": "Der Athlet war in dieser Woche krank oder verletzt.",
+  "Meldungen der Athleten einfügen": "Den Text aus WhatsApp mit einer oder mehreren Meldungen (beginnen mit STM1) hier einfügen. Steuermann erkennt den Athleten am Kürzel und trägt die Woche samt Rückmeldung je Einheit ein.",
+  // Testtag
+  "Testtag": "Alle Messungen eines Tages für einen Athleten: Körpermaße, Ergometer und Technik. Nicht jedes Feld muss jedes Mal gefüllt sein.",
+  "Größe (cm)": "Körpergröße ohne Schuhe. Nötig für Wachstum und Reifestand.",
+  "Sitzhöhe (cm)": "Im Sitzen gemessen: Scheitel bis Sitzfläche (Höhe der Bank abziehen). Nötig für den Reifestand nach Mirwald.",
+  "Gewicht (kg)": "Körpergewicht. Nötig für W/kg und den Reifestand.",
+  "10 Schläge max. (Watt)": "10-Schläge-Test am Ergometer: höchste Leistung in Watt laut Monitor. Immer gleich ablesen und den gleichen Drag Factor einstellen, sonst sind die Werte nicht vergleichbar.",
+  "Drag Factor": "Widerstandseinstellung des Concept2-Ergometers (im Monitor-Menü ablesen). Bei Wiederholungstests gleich einstellen, sonst sind die Werte nicht vergleichbar.",
+  "Kerntest Distanz": "1000, 1500 oder 2000 m. Die Distanz ist je Athlet in den Stammdaten festgelegt und sollte gleich bleiben.",
+  "Kerntest Zeit (m:ss,z)": "Endzeit vom Monitor, z. B. 7:42,5. Daraus rechnet Steuermann die Watt (Concept2-Formel) und W/kg.",
+  "Technik – Einschätzung des Trainers": "Jedes Merkmal mit 1 bis 5 bewerten. Die grauen Sätze beschreiben, worauf du achtest. Am besten vergleichbar, wenn immer derselbe Trainer bewertet.",
+  "Notiz (Gedächtnisstütze)": "Freitext, z. B. Beobachtungen zur Technik. Erscheint im Athleten-Dashboard.",
+  "Video (Dateiname oder Link)": "Wo das Video zum Testtag liegt. Steuermann speichert keine Videos, nur den Verweis.",
+  "Größe": "Körpergröße in cm.",
+  "Gewicht": "Körpergewicht in kg.",
+  "10 Schl. W": "Maximalleistung im 10-Schläge-Test in Watt.",
+  "W/kg": "Kerntest-Leistung in Watt pro kg Körpergewicht.",
+  // Planung
+  "Planung: 4-Wochen-Zyklus": "Ein Zyklus umfasst 4 Wochen ab einem Montag. Im Tagesplan trägst du jede Einheit in Kurzschrift ein. Daraus berechnet Steuermann das Soll je Woche und Stufe. Das Ist kommt aus dem Wochencheck.",
+  "Zyklus": "Auswahl der bisher angelegten 4-Wochen-Zyklen dieses Athleten.",
+  "Beginn (Montag)": "Erster Tag des Zyklus. Muss ein Montag sein.",
+  "Periode": "Freie Bezeichnung, z. B. Vorbereitungsperiode 1. Erscheint auf dem Plan für den Athleten.",
+  "Bemerkung": "Hinweis an den Athleten. Erscheint oben auf seinem Plan.",
+  "Minuten": "Stufe bzw. Kraft. " + STUFEN_T,
+  "Ist": "Tatsächlich gemeldeter Wert aus dem Wochencheck.",
+  "plan:Plan": "Geplanter Anteil der Stufe laut Tagesplan.",
+  "athleten:Kerntest": "Distanz des Kerntests für diesen Athleten (1000, 1500 oder 2000 m).",
+  "diagnostik:Δ": "Messung minus Modell. Große Abweichungen deuten auf einen Messfehler hin.",
+  "Stufe": STUFEN_T,
+  "Soll ges.": "Summe der Soll-Minuten über alle 4 Wochen.",
+  "Ist ges.": "Summe der gemeldeten Minuten über alle 4 Wochen.",
+  "Tagesplan": "Bis zu zwei Einheiten je Tag in Kurzschrift, z. B. 60(IV) oder 10km(IV)+2x1000m(II). Text nach einem Komma ist ein Hinweis. Die Rückmeldung des Athleten (erledigt, geändert, ausgefallen) erscheint daneben. Ein rotes Ausrufezeichen warnt vor zu wenig Erholung zwischen intensiven Tagen.",
+  "Minuten je Stufe": "Aus der Kurzschrift berechnete Minuten je Stufe für diesen Tag. Strecken werden mit der Kilometerzeit des Athleten umgerechnet.",
+  "Intensitätsverteilung (Anteil an den Ausdauerminuten)": "Anteil jeder Stufe an allen Ausdauerminuten des Zyklus (ohne Kraft) im Vergleich zum Sollband aus den Einstellungen. Außerhalb des Bands wird es markiert.",
+  "Verteilung": "Grüner Bereich = Sollband, Balken = Ist, Strich = Plan. Ist-Werte außerhalb des Bands sind orange.",
+  "Band": "Sollband aus den Einstellungen, z. B. IV 85–95 %.",
+  "Kilometer in Minuten umrechnen": "Kilometerzeit je Stufe für diesen Athleten. Damit rechnet Steuermann Strecken im Tagesplan (z. B. 10km(IV)) in Minuten um. Ohne Eintrag gilt 5:00 min/km.",
+  "Strecke (km)": "Schnellrechner: Wie viele Minuten dauert diese Strecke in jeder Stufe?",
+  "Deine Stufen": "Pulsbereiche für jede Stufe aus dem letzten Stufentest. Danach steuerst du die Intensität im Training.",
+  // Diagnostik
+  "Diagnostik: Stufentest Laktat / Puls": "Stufentest am Ergometer (3 × 8 min mit steigender Leistung). Je Stufe Leistung, Puls und Laktat eintragen. Ergebnis sind die Pulsbereiche der vier Stufen. Nur für B-Junioren.",
+  "Athlet (ab B-Junioren)": "Der Stufentest ist erst ab den B-Junioren vorgesehen. Jüngere Athleten erscheinen hier nicht.",
+  "Test": "Auswahl der bisherigen Stufentests dieses Athleten.",
+  "Watt": "Durchschnittsleistung der Stufe laut Monitor.",
+  "Puls": "Herzfrequenz am Ende der Stufe.",
+  "Laktat": "Laktatwert in mmol/l direkt nach der Stufe.",
+  "Modell": "Laktat laut Exponentialkurve über alle Stufen (Methode A).",
+  "Ergebnisse an den Schwellen": "Leistung und Puls bei den Laktatschwellen. Methode B (gerade Linie zwischen den zwei benachbarten Messstufen) ist führend, Methode A (Exponentialkurve über alle Stufen) dient zur Kontrolle. Liegen beide weit auseinander, Messwerte prüfen.",
+  "Größe · Methode": "Welche Größe (Leistung oder Puls) mit welcher Methode berechnet wurde. B ist führend, A dient zur Kontrolle.",
+  "Laktat und Puls über der Leistung": "Messpunkte und Kurven: Laktat (links) und Puls (rechts) über der Leistung in Watt.",
+  "Stufen für den Athleten": "Pulsbereiche der vier Stufen aus diesem Test. Sie erscheinen auf dem Plan für den Athleten.",
+  "Leistung Ergo": "Leistung am Ergometer an der Stufengrenze.",
+  "Quelle": "Aus welcher Methode der Wert stammt.",
+  "Einordnung": "Kurze Bewertung des Tests in Worten.",
+  // Athleten
+  "Name": "Vor- und Nachname. Bleibt nur auf diesem Rechner und wird nicht versendet.",
+  "Kürzel": "2 bis 4 Buchstaben, z. B. LH. Muss mit dem Kürzel in der Athleten-App übereinstimmen, damit Meldungen richtig zugeordnet werden.",
+  "Geschl.": "Geschlecht. Wird für die Reifestand-Formel gebraucht.",
+  "Geschlecht": "Wird für die Reifestand-Formel (Mirwald) gebraucht, die für Mädchen und Jungen verschieden ist.",
+  "Geburtsdatum": "Für Alter und Reifestand.",
+  "Alter": "Alter in Jahren am heutigen Tag.",
+  "Gruppe": "B-Junioren, C-Junioren oder Einsteiger. Den Stufentest gibt es nur für B-Junioren.",
+  "Trainingsbeginn": "Seit wann der Athlet rudert. Hilft beim Einordnen der Entwicklung.",
+  "Training seit": "Seit wann der Athlet rudert.",
+  "Kerntest (m)": "Distanz des Kerntests für diesen Athleten: 1000, 1500 oder 2000 m. Möglichst nicht wechseln, sonst sind die Tests nicht vergleichbar.",
+  // Athleten-App
+  "Meine Trainingswoche": "Hier meldest du deine Woche. Nichts wird online gespeichert. Am Ende entsteht eine kurze Meldung, die du deinem Trainer schickst.",
+  "Mein Kürzel": "Deine 2 bis 4 Buchstaben, genau wie beim Trainer hinterlegt, z. B. LH. Daran erkennt Steuermann deine Meldung.",
+  "Woche ab Montag": "Die Woche, die du meldest. Wähle den Montag.",
+  "Minuten gesamt": "Alle Trainingsminuten der Woche zusammen.",
+  "Wie anstrengend war die Woche?": "Dein Gefühl für die ganze Woche: 1 = sehr leicht, 10 = maximal. Ehrlich einschätzen, es gibt kein richtig oder falsch.",
+  "Wie frisch fühlst du dich?": "Wie erholt du dich jetzt fühlst: 1 = platt, 5 = top.",
+  "Mein Plan": "Dein Plan vom Trainer. Tippe bei jeder Einheit an, ob du sie erledigt, geändert oder ausgelassen hast.",
+  "Plan laden": "Kopiere die Nachricht mit deinem Plan aus WhatsApp und tippe auf „Plan einfügen“.",
+  "Meine Meldung": "Der Code für deinen Trainer. Kopieren und per WhatsApp schicken. Er enthält nur Kürzel und Zahlen, keinen Namen.",
+  "Wie viele Minuten waren es stattdessen?": "Wenn du anders trainiert hast: die tatsächlichen Minuten dieser Einheit.",
+  // Einstellungen
+  "Athleten-App": "Internetadresse der Athleten-App (GitHub Pages). Ist sie eingetragen, verschickt Steuermann Pläne als Link, den der Athlet nur antippen muss.",
+  "Adresse der Athleten-App": "z. B. https://rowingcoach.github.io/Steuermann/ (Groß- und Kleinschreibung beachten).",
+  "Verein": "Name, Farbe, Logo und Erscheinungsbild. Erscheint oben in der Übersicht.",
+  "Vereinsfarbe": "Akzentfarbe für Schaltflächen und Diagramme.",
+  "Erscheinungsbild": "Dunkel oder hell. Hell ist bei Tageslicht und am Beamer oft besser lesbar.",
+  "Erklär-Symbole": "Zeigt oder versteckt die kleinen i-Symbole mit Erklärungen.",
+  "Logo (PNG, JPG oder SVG)": "Vereinslogo hochladen. Am besten quadratisch mit transparentem Hintergrund.",
+  "Daten": "Alle Daten liegen nur in diesem Browser auf diesem Rechner. Speichere regelmäßig eine Sicherung, z. B. nach jedem Wochencheck. Der Excel-Export dient zum Auswerten.",
+  "Schwellen für Hinweise": "Ab welchen Werten Steuermann einen Hinweis zeigt. Die Standardwerte passen für die meisten Gruppen.",
+  "Belastungsverhältnis über": "Verhältnis Wochenbelastung zum 4-Wochen-Schnitt. Standard 1,3. Darüber erscheint „Belastungssprung“.",
+  "Befinden unter": "Standard 3. Liegt das gemeldete Befinden darunter, erscheint „Befinden niedrig“.",
+  "Test fällig nach (Tagen)": "Standard 60. Danach erscheint „Test fällig“.",
+  "Planabweichung ab (± %)": "Standard 15. Weichen die gemeldeten Ausdauerminuten stärker vom Soll ab, erscheint „Planabweichung“.",
+  "Regenerationswarnung im Tagesplan": "Warnt im Tagesplan mit einem roten Ausrufezeichen, wenn intensive Tage (Stufe I oder II) zu dicht aufeinander folgen oder zu viele in einer Woche liegen.",
+  "Mindestabstand intensiver Tage": "Standard 2: Zwischen zwei intensiven Tagen soll mindestens ein anderer Tag liegen.",
+  "Höchstens intensive Tage je Woche": "Standard 3.",
+  "Sollbänder der Intensität (% der Ausdauerminuten)": "Zielbereich für den Anteil jeder Stufe an den Ausdauerminuten. Standard: I 1–2 %, II 2–4 %, III 8–12 %, IV 85–95 %.",
+  "Laktatschwellen im Stufentest (mmol/l)": "Bei welchen Laktatwerten die Ergebnisse im Stufentest berechnet werden. Standard 2 und 4 mmol.",
+  "Schwelle 1": "Standard 2 mmol/l.",
+  "Schwelle 2": "Standard 4 mmol/l.",
+  "Grenzen der vier Stufen (mmol/l Laktat)": "Laktatwerte, an denen eine Stufe in die nächste übergeht. Standard: IV | III bei 2, III | II bei 3, II | I bei 8 mmol. Daraus entstehen die Pulsbereiche für die Athleten."
+};
+const HELP_RX = [
+  [/^Bisherige Testtage/, "Alle Testtage dieses Athleten. Mit einem Klick öffnest du einen Testtag zum Bearbeiten."],
+  [/^KW \d+ Soll$/, "Soll-Minuten dieser Woche, berechnet aus dem Tagesplan."],
+  [/^(I|II|III|IV) (von|bis)$/, "Unter- und Obergrenze des Sollbands in Prozent der Ausdauerminuten."],
+  [/^(I|II|III|IV) \(m:ss\/km\)$/, "Kilometerzeit in dieser Stufe, z. B. 5:10. Damit werden Strecken im Tagesplan in Minuten umgerechnet."],
+  [/^(IV \| III|III \| II|II \| I)$/, "Laktatwert in mmol/l, an dem die eine Stufe in die nächste übergeht."],
+  [/^\d+,\d mmol$/, "Ergebnis bei diesem Laktatwert: Leistung in Watt und Puls."],
+  [/^\d\. Einheit · Rückmeldung$/, "Einheit in Kurzschrift. Darunter die Rückmeldung des Athleten: erledigt, geändert (mit Minuten) oder ausgefallen."],
+  [/^Wie anstrengend/, null], [/^Wie frisch/, null]
+];
+function helpText(k) { if (HELP[UI.view + ":" + k]) return HELP[UI.view + ":" + k]; if (HELP[k]) return HELP[k]; for (const [rx, t] of HELP_RX) if (rx.test(k)) return t || HELP[k.split("?")[0] + "?"]; return null; }
+function helpify(root) {
+  if (UI.view === "planblatt" || (MODE !== "athlet" && S.club.help === "off")) return;
+  const seen = new Map();
+  root.querySelectorAll("h1,h2,th,label.f > span:first-child,label.f,.tile > .l,.stat > .l,.hint b,div.l").forEach((e) => {
+    if (e.querySelector(".ih")) return;
+    const tn = e.matches("label.f") ? (e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.textContent : "") : e.textContent;
+    const k = (tn || "").trim().replace(/\s+/g, " "); if (!k || (k === "Athlet" && e.matches("label.f"))) return;
+    const t = helpText(k); if (!t) return;
+    const box = e.closest("table") || e.closest(".row"); if (box) { const u = seen.get(box) || new Set(); if (u.has(t)) return; u.add(t); seen.set(box, u); }
+    const b = document.createElement("button"); b.type = "button"; b.className = "ih"; b.textContent = "i"; b.setAttribute("aria-label", "Erklärung: " + k); b.dataset.h = t;
+    if (e.matches("label.f")) e.firstChild.after(b); else e.appendChild(b);
+  });
+}
+function helpPop(btn) {
+  let p = $("helpPop"); if (!p) { p = document.createElement("div"); p.id = "helpPop"; p.setAttribute("role", "tooltip"); document.body.appendChild(p); }
+  if (helpPop.cur === btn && !p.hidden) { p.hidden = true; helpPop.cur = null; return; }
+  helpPop.cur = btn; helpPop.t = Date.now(); p.textContent = btn.dataset.h; p.hidden = false;
+  const r = btn.getBoundingClientRect(), W = Math.min(320, window.innerWidth - 24); p.style.width = W + "px";
+  let x = r.left + r.width / 2 - W / 2; x = Math.max(12, Math.min(x, window.innerWidth - W - 12));
+  const ph = p.offsetHeight; let y = r.bottom + 8; if (y + ph > window.innerHeight - 8 && r.top - ph - 8 > 8) y = r.top - ph - 8;
+  p.style.left = x + "px"; p.style.top = y + "px";
+}
+document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest(".ih"); if (b) { ev.preventDefault(); ev.stopPropagation(); helpPop(b); return; } const p = $("helpPop"); if (p && !p.hidden && !ev.target.closest("#helpPop")) { p.hidden = true; helpPop.cur = null; } }, true);
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { const p = $("helpPop"); if (p) p.hidden = true; helpPop.cur = null; } });
+window.addEventListener("scroll", () => { const p = $("helpPop"); if (p && !p.hidden && Date.now() - (helpPop.t || 0) > 400) { p.hidden = true; helpPop.cur = null; } }, true);
+
 function render() { if (render.q) return; render.q = true; setTimeout(() => { render.q = false; draw(); }, 0); }
 function draw() {
   GID = 0; head(); if (UI.aid && !ath(UI.aid)) UI.aid = null; if (!UI.aid && S.athletes[0]) UI.aid = S.athletes[0].id;
-  if (MODE === "athlet") { $("view").innerHTML = V.handy(); return; }
+  if (MODE === "athlet") { $("view").innerHTML = V.handy(); helpify($("view")); return; }
   const cur = UI.view === "planblatt" ? "plan" : UI.view;
   $("tabs").innerHTML = VIEWS.map(([k, n]) => k ? `<button aria-current="${k === cur}" onclick="A.go('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${n}</button>` : `<div class="nl">${n}</div>`).join("");
   const v = $("view"); if (draw.last !== UI.view) { v.style.animation = "none"; void v.offsetWidth; v.style.animation = ""; draw.last = UI.view; } else v.style.animation = "none";
-  v.innerHTML = (V[UI.view] || V.gruppe)();
+  v.innerHTML = (V[UI.view] || V.gruppe)(); helpify(v); const hp = $("helpPop"); if (hp) hp.hidden = true;
 }
 function init() { UI.aid = S.athletes[0]?.id || null; UI.testId = UI.planId = UI.lacId = UI.editA = null; UI.week = stand() || addDays(monday(TODAY), -7); }
 function norm() { S = Object.assign(emptyState(), S); S.set = Object.assign(emptyState().set, S.set); S.set.lac = (S.set.lac || [2, 4]).slice(0, 2); if (JSON.stringify(S.set.bands) === JSON.stringify({ I: [0, 3], II: [3, 8], III: [15, 22], IV: [70, 77] })) S.set.bands = emptyState().set.bands; S.plans.forEach((p) => p.days = p.days || {}); }
